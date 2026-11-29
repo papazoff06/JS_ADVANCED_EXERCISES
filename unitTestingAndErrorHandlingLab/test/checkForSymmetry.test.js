@@ -1,4 +1,4 @@
-import {isSymmetric} from './checkForSymmetry.js'
+import {isSymmetric} from '../checkForSymmetry.js'
 import {expect} from 'chai'
 
 

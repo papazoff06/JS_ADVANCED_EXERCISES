@@ -1,4 +1,4 @@
-import {sum} from './sumOfNumbers.js'
+import {sum} from '../sumOfNumbers.js'
 import {expect} from 'chai'; 
 
 describe ('sum(arr)', function(){
