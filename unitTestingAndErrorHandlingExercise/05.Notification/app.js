@@ -1,4 +1,8 @@
 function notify(message) {
-  console.log('todo')
-  // TODO:
+  let notDiv = document.getElementById('notification');
+  notDiv.style.display = 'block'
+  notDiv.textContent = message;
+  notDiv.addEventListener('click', ()=> {
+    notDiv.style.display = 'none'
+  })
 }
