@@ -1,48 +1,77 @@
 function validate() {
     let formRef = document.getElementById('registerForm');
-    formRef.addEventListener('submit', onsubmit);
     let userNameRef = document.getElementById('username');
-    let userNameParttern = /^[a-zA-Z0-9]{3,20}$/;
     let emailRef = document.getElementById('email');
-    let emailPattern = /^[^@]+@[^@]+\.[^@]+$/;
     let passwordRef = document.getElementById('password');
-    let passwordPatern = /^[a-zA-Z0-9_]{5,15}$/
     let cofPasswordRef = document.getElementById('confirm-password');
     let companyRef = document.getElementById('company');
+    let companyInfoRef = document.getElementById('companyInfo');
+    let companyNumberRef = document.getElementById('companyNumber');
     let validDiv = document.getElementById('valid');
 
-    function onsubmit(ev){
+    let userNamePattern = /^[a-zA-Z0-9]{3,20}$/;
+    let emailPattern = /^[^@.]+@[^@]*\.[^@]*$/;
+    let passwordPattern = /^\w{5,15}$/;
+
+    companyRef.addEventListener('change', () => {
+        if (companyRef.checked) {
+            companyInfoRef.style.display = 'block';
+        } else {
+            companyInfoRef.style.display = 'none';
+        }
+    });
+
+    formRef.addEventListener('submit', onsubmit);
+
+    function onsubmit(ev) {
         ev.preventDefault();
+        let isFormValid = true;
 
-        if(userNameParttern.test(userNameRef.value)){
-            corectField(userNameRef);
-        }else{
-            incorectField(userNameRef)
+        if (userNamePattern.test(userNameRef.value)) {
+            correctField(userNameRef);
+        } else {
+            incorrectField(userNameRef);
         }
 
-        if(!passwordPatern.test(passwordRef.value) || passwordRef.value !== cofPasswordRef.value){
-            incorectField(passwordRef);
-            incorectField(cofPasswordRef);
-        }else{
-            corectField(passwordRef);
-            corectField(cofPasswordRef);
+        if (emailPattern.test(emailRef.value)) {
+            correctField(emailRef);
+        } else {
+            incorrectField(emailRef);
         }
 
-        if(!emailPattern.test(emailRef.value)){
-            incorectField(emailRef);
 
-        }else{
-            corectField(emailRef);
+        if (passwordPattern.test(passwordRef.value) && 
+            passwordPattern.test(cofPasswordRef.value) && 
+            passwordRef.value === cofPasswordRef.value) {
+            correctField(passwordRef);
+            correctField(cofPasswordRef);
+        } else {
+            incorrectField(passwordRef);
+            incorrectField(cofPasswordRef);
         }
 
-        function incorectField(field){
-            field.style.borderColor = 'red';
-            validDiv.style.display = 'none'
-        };
+        if (companyRef.checked) {
+            let num = Number(companyNumberRef.value);
+            if (companyNumberRef.value.trim() !== '' && num >= 1000 && num <= 9999) {
+                correctField(companyNumberRef);
+            } else {
+                incorrectField(companyNumberRef);
+            }
+        }
 
-        function corectField(field){
-            field.style.border = 'none';
+        if (isFormValid) {
             validDiv.style.display = 'block';
-        };
+        } else {
+            validDiv.style.display = 'none';
+        }
+
+        function incorrectField(field) {
+            field.style.borderColor = 'red';
+            isFormValid = false;
+        }
+
+        function correctField(field) {
+            field.style.border = 'none';
+        }
     }
 }
