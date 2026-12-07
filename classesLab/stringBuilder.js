@@ -52,9 +52,69 @@ class StringBuilder {
 // console.log(str.toString());
 
 describe('string Builder', () => {
-    it('test with not string input',  () => {
+      it('test constructor with invalid input',  () => {
+        expect(() => new StringBuilder(123)).to.throw(TypeError, 'Argument must be a string');
+        expect(() => new StringBuilder([5, 5])).to.throw(TypeError, 'Argument must be a string');
+        expect(() => new StringBuilder({'anton': 4})).to.throw(TypeError, 'Argument must be a string');
+        expect(() => new StringBuilder().to.be.Array)
+
+    });
+
+      it('constructor test with valid string', ()=> {
+        let str = new StringBuilder('hello');
+        expect(str.toString()).to.be.equal('hello')
+      });
+
+      it('constructor test with empty string', ()=> {
+        let str = new StringBuilder('');
+        expect(str.toString()).to.be.equal('')
+      });
+
+    it('test append functionality with valid string',  () => {
         let str = new StringBuilder('hello');
         str.append('hi')
         expect(str.toString()).to.be.equal('hellohi');
-    })
+    });
+
+    it('test append functionality with invalid string',  () => {
+        let str = new StringBuilder('5');
+        expect(() => str.append(123)).to.throw(TypeError, 'Argument must be a string');
+    });
+
+    it('test prepend functionality with valid string',  () => {
+        let str = new StringBuilder('hello');
+        str.prepend('say')
+        expect(str.toString()).to.be.equal('sayhello');
+    });
+
+    it('test prepend functionality with invalid string',  () => {
+        let str = new StringBuilder('hello');
+        expect(() => str.prepend(5.6)).to.throw(TypeError, 'Argument must be a string');
+    });
+
+    it('test insertAt functionality with valid string and index',  () => {
+        let str = new StringBuilder('hello');
+        str.insertAt('Tony', 5)
+        expect(str.toString()).to.be.equal('helloTony');
+    });
+
+    it('test insertAt functionality with invalid string',  () => {
+        let str = new StringBuilder('hello');
+        expect(() => str.insertAt([], 2)).to.throw(TypeError, 'Argument must be a string');
+    });
+
+    it('test remove functionality with valid string and index',  () => {
+        let str = new StringBuilder('hello');
+        str.remove(2, 3)
+        expect(str.toString()).to.be.equal('he');
+    });
+
+    it('should handle sequential method calls accurately', () => {
+            const sb = new StringBuilder('hello');
+            sb.append(', there');
+            sb.prepend('User, ');
+            sb.insertAt('woop', 5);
+            sb.remove(6, 3);
+            expect(sb.toString()).to.equal('User,w hello, there');
+        });
 })
